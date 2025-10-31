@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TENANT_NAME}} - Welcome</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 60px 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      text-align: center;
+      max-width: 600px;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 48px;
+      color: #667eea;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    .subtitle {
+      font-size: 24px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .subdomain {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 30px;
+      font-family: 'Courier New', monospace;
+      background: #f5f5f5;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .info-card {
+      background: #f9fafb;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      text-align: left;
+    }
+
+    .info-card h3 {
+      color: #667eea;
+      margin-bottom: 15px;
+    }
+
+    .info-item {
+      padding: 10px;
+      margin: 5px 0;
+      background: white;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .info-value {
+      color: #666;
+    }
+
+    .btn {
+      background: #667eea;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .api-response {
+      background: #1e293b;
+      color: #10b981;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      text-align: left;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .emoji {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 15px;
+      background: #d1fae5;
+      color: #065f46;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="emoji">👋</div>
+    <h1>Hello World!</h1>
+    <div class="subtitle">Welcome to {{TENANT_NAME}}</div>
+    <div class="subdomain">{{SUBDOMAIN}}.yoursaas.local</div>
+    <div class="status">✅ Active & Running</div>
+
+    <div class="info-card">
+      <h3>📊 Tenant Information</h3>
+      <div class="info-item">
+        <span class="info-label">Tenant Name:</span>
+        <span class="info-value">{{TENANT_NAME}}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Subdomain:</span>
+        <span class="info-value">{{SUBDOMAIN}}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Status:</span>
+        <span class="info-value">Active</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Version:</span>
+        <span class="info-value">1.0.0</span>
+      </div>
+    </div>
+
+    <button class="btn" onclick="testAPI()">🔌 Test API Endpoint</button>
+
+    <div id="apiResponse" style="display: none;">
+      <div class="info-card">
+        <h3>🎯 API Response</h3>
+        <pre class="api-response" id="responseContent"></pre>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; color: #666; font-size: 14px;">
+      <p>This is a simple Hello World frontend for {{TENANT_NAME}}</p>
+      <p style="margin-top: 10px;">
+        <strong>API Endpoint:</strong> 
+        <a href="/api/hello" target="_blank" style="color: #667eea;">/api/hello</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    async function testAPI() {
+      const responseDiv = document.getElementById('apiResponse');
+      const responseContent = document.getElementById('responseContent');
+
+      try {
+        const response = await fetch('/api/hello');
+        const data = await response.json();
+
+        responseContent.textContent = JSON.stringify(data, null, 2);
+        responseDiv.style.display = 'block';
+      } catch (error) {
+        responseContent.textContent = 'Error: ' + error.message;
+        responseDiv.style.display = 'block';
+      }
+    }
+
+    // Auto-load tenant info on page load
+    window.addEventListener('load', async () => {
+      try {
+        const response = await fetch('/api/info');
+        const info = await response.json();
+        console.log('Tenant Info:', info);
+      } catch (error) {
+        console.error('Failed to load tenant info:', error);
+      }
+    });
+  </script>
+</body>
+</html>
